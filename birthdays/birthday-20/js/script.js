@@ -91,3 +91,5 @@ document.querySelectorAll('.photo').forEach(p => p.addEventListener('click', () 
   viewer.querySelector('.viewer-photo').replaceChildren(p.querySelector('img').cloneNode(), words); viewer.showModal();
 }));
 viewer.addEventListener('click', () => viewer.close());
+
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('viewer').open&&parent!==window)parent.postMessage({type:'wisal-birthday-close'},'*')});

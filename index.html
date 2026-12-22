@@ -253,8 +253,8 @@ body:has(.wedding-preview[open]){overflow:hidden}
 <div class="service-copy"><h3>فرحةٌ تُروى.</h3><p>دعوات زفاف رقمية مخصّصة تحكي حكايتكما، وتدعو أحبّتكم ليكونوا جزءًا من أجمل لحظاتكم.</p><button type="button" class="sample-action" id="open-wedding-preview-text" aria-haspopup="dialog"><span class="sample-label">معاينة دعوة ليلى وآدم</span></button></div>
 </article>
 <article class="service-panel" role="tabpanel" id="panel-birthday" aria-labelledby="tab-birthday" tabindex="0" hidden>
-<img class="service-photo" src="birthdays/birthday-editorial.webp" alt="بطاقة تهنئة زرقاء مع شريط برجندي وكعكة عيد ميلاد">
-<div class="service-copy"><h3>ذكرى تبقى.</h3><p>دعوات وتهاني عيد ميلاد رقمية، تحمل كلماتك وتفاصيلك الصغيرة لتجعل يومهم مختلفًا.</p></div>
+<button type="button" class="wedding-sample" id="open-birthday-preview" aria-haspopup="dialog" aria-label="معاينة تهنئة عيد الميلاد"><img src="birthdays/birthday-editorial.webp" alt="بطاقة تهنئة عيد ميلاد"></button>
+<div class="service-copy"><h3>ذكرى تبقى.</h3><p>دعوات وتهاني عيد ميلاد رقمية، تحمل كلماتك وتفاصيلك الصغيرة لتجعل يومهم مختلفًا.</p><button type="button" class="sample-action" id="open-birthday-preview-text" aria-haspopup="dialog"><span class="sample-label">معاينة تهنئة عيد الميلاد</span></button></div>
 </article>
 <article class="service-panel" role="tabpanel" id="panel-apology" aria-labelledby="tab-apology" tabindex="0" hidden>
 <img class="service-photo" src="apologies/apology-editorial.webp" alt="رسالة شخصية عاجية مع شريط برجندي وظرف أزرق مختوم">
@@ -286,6 +286,11 @@ body:has(.wedding-preview[open]){overflow:hidden}
 <iframe class="preview-frame" title="دعوة ليلى وآدم" allow="autoplay"></iframe>
 <audio id="preview-audio" src="weddings/leila-adam/assets/music.mp3" preload="none" loop></audio>
 </dialog>
+<dialog class="wedding-preview" id="birthday-preview" aria-label="تهنئة عيد الميلاد">
+<button class="preview-close" type="button" aria-label="إغلاق المعاينة">×</button>
+<iframe class="preview-frame" title="Happy 20th Birthday" allow="autoplay"></iframe>
+</dialog>
+
 
 <script>
 const weddingPreview=document.getElementById('wedding-preview'),previewAudio=document.getElementById('preview-audio'),previewFrame=weddingPreview.querySelector('iframe');
@@ -340,6 +345,14 @@ journeyCards.forEach(card=>{
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce&&'IntersectionObserver'in window){const ob=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');ob.unobserve(e.target)}}),{threshold:.10});document.querySelectorAll('[data-reveal]').forEach(e=>{e.classList.add('reveal-ready');ob.observe(e)})}
 if(!reduce){let ticking=false;function update(){const y=Math.max(0,Math.min(1,window.scrollY/(window.innerHeight*.9)));rig.style.setProperty('--drift',(y*-31).toFixed(1)+'px');rig.style.setProperty('--tilt',(y*7).toFixed(1)+'deg');ticking=false}window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});update()}
+
+const birthdayPreview=document.getElementById('birthday-preview');
+const birthdayFrame=birthdayPreview.querySelector('iframe');
+function showBirthdayPreview(){birthdayFrame.src='birthdays/birthday-20/index.html';birthdayPreview.showModal()}
+for(const id of ['open-birthday-preview','open-birthday-preview-text'])document.getElementById(id).addEventListener('click',showBirthdayPreview);
+birthdayPreview.querySelector('.preview-close').addEventListener('click',()=>birthdayPreview.close());
+birthdayPreview.addEventListener('close',()=>birthdayFrame.removeAttribute('src'));
+window.addEventListener('message',e=>{if(e.source===birthdayFrame.contentWindow&&birthdayPreview.open&&e.data?.type==='wisal-birthday-close')birthdayPreview.close()});
 </script>
 </body>
 </html>
