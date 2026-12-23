@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ead5d6">
+<meta name="description" content="An enchanting garden birthday invitation for Lily's fifth birthday.">
+<title>Lily's Little Bloom · Birthday Invitation</title>
+<link rel="preload" href="assets/italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/envelope.webp" as="image">
+<link rel="preload" href="assets/envelope-open.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="closed">
+<div class="cover" id="cover">
+  <div class="cover-frame" aria-hidden="true"></div>
+  <div class="cover-content">
+    <div class="cover-heading">
+      <p class="eyebrow">A birthday invitation</p>
+      <h1>You're invited</h1>
+    </div>
+    <button class="envelope-button" id="open" aria-label="Open Lily's birthday invitation">
+      <span class="envelope-stage">
+        <img class="opened-envelope" src="assets/envelope-open.webp" alt="" aria-hidden="true">
+        <img class="closed-envelope" src="assets/envelope.webp" alt="Dusty pink envelope with a sage floral wax seal" fetchpriority="high">
+      </span>
+      <span class="open-text">Open your invitation</span>
+    </button>
+    
+  </div>
+</div>
+<main id="invitation" inert>
+  <button class="record" id="music" type="button" aria-label="Play music" aria-pressed="false"><span class="disc"><span>♪</span></span></button>
+  <audio id="song" src="assets/garden.mp3" loop preload="none"></audio>
+  <section class="hero gingham">
+    <div class="hero-layout">
+      <article class="hero-card reveal">
+        <img class="stationery-card" src="assets/stationery.webp" alt="" aria-hidden="true">
+        <div class="hero-card-edge">
+          <div class="hero-card-text">
+            <h1>Lily's</h1>
+            <p class="big-italic">little bloom</p>
+            <div class="hero-age"><span></span><b>5</b><span></span></div>
+            <p class="eyebrow age-text">Fifth birthday</p>
+            <p class="hero-date">20 March 2027</p>
+          </div>
+        </div>
+        <img class="card-bouquet" src="assets/real-flowers.webp" alt="">
+      </article>
+    </div>
+    <a href="#details" class="scroll-note">Discover the celebration <span></span></a>
+  </section>
+  <section class="story gingham" id="details">
+    <div class="story-grid wrap">
+      <div class="photo-stack reveal">
+        <div class="photo-paper">
+          <img src="assets/garden.webp" alt="An elegant blush and sage garden birthday tea party with cake, roses and vintage china">
+        </div>
+        <img class="photo-flowers" src="assets/real-flowers.webp" alt="">
+      </div>
+      <div class="story-copy reveal">
+        <div class="eyebrow">A day for our darling girl</div>
+        <h2>Let's celebrate!</h2>
+        <p>Five years of giggles, little adventures and the sweetest memories. Join us for an afternoon of cake, flowers and the joy of watching our little Lily bloom.</p>
+        <p>We're saving a special spot just for you.</p>
+        <span class="signature">With all our love, Lily's family</span>
+      </div>
+    </div>
+  </section>
+  <section class="when paper reveal">
+    <div class="date-intro"><p class="eyebrow">Save the date</p><h2>One lovely afternoon</h2></div>
+    <div class="calendar" aria-label="Saturday March 20 2027">
+      <div><small>FRIDAY</small><span>19</span><small>MARCH</small></div>
+      <div class="selected-day"><small>SATURDAY</small><span>20</span><small>MARCH</small></div>
+      <div><small>SUNDAY</small><span>21</span><small>MARCH</small></div>
+    </div>
+    <p class="date-info">Saturday, 20 March · 4:00 PM</p>
+    <button class="text-link" id="saveDate">Add to calendar</button>
+  </section>
+  <section class="countdown gingham">
+    <div class="countdown-card reveal">
+      <img src="assets/lily-seal.webp" class="count-bouquet seal-accent" alt="">
+      <p class="eyebrow">The celebration begins in</p>
+      <div class="count-grid" role="timer" aria-label="Time until the birthday">
+        <div><span id="days">00</span><small>Days</small></div>
+        <div><span id="hours">00</span><small>Hours</small></div>
+        <div><span id="minutes">00</span><small>Minutes</small></div>
+        <div><span id="seconds">00</span><small>Seconds</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="location paper">
+    <div class="location-inner wrap reveal">
+      
+      <div class="location-copy"><img class="location-seal" src="assets/lily-seal.webp" alt="" aria-hidden="true">
+        <h2>Party Location</h2>
+        <p>Cairo, Egypt</p>
+        <p class="muted">The exact venue will be shared by the host.</p>
+        <a class="outline-button" href="https://www.google.com/maps/search/?api=1&query=Cairo%2C+Egypt" target="_blank" rel="noopener">View city map</a>
+      </div>
+    </div>
+  </section>
+  <section class="rsvp gingham">
+    <div class="rsvp-card reveal">
+      <img class="rsvp-flower" src="assets/real-flowers.webp" alt="">
+      <p class="eyebrow">Kindly</p>
+      <h2>Respond</h2>
+      <p>We'd love to know if you can join us.</p>
+      <form id="rsvp">
+        <label for="guest">Your name</label>
+        <input id="guest" name="guest" required autocomplete="name" placeholder="Full name">
+        <fieldset><legend>Will you be joining us?</legend>
+          <label class="choice"><input type="radio" name="attendance" value="Yes" required><span>Wouldn't miss it!</span></label>
+          <label class="choice"><input type="radio" name="attendance" value="No"><span>Sadly, I can't make it</span></label>
+        </fieldset>
+        <div id="guestCount" hidden><label for="count">Number attending</label><select id="count" name="count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <label for="wish">A little wish for Lily <small>(optional)</small></label>
+        <textarea id="wish" name="wish" rows="3" placeholder="Leave a sweet note…"></textarea>
+        <button class="submit" type="submit">Confirm RSVP</button>
+      </form>
+      <div class="response" id="response" role="status" hidden></div>
+      <button class="text-link" id="copyResponse" type="button" hidden>Copy response</button>
+      <p class="demo-note">Invitation preview · responses are saved on this device only.</p>
+    </div>
+  </section>
+  <footer class="paper closing reveal">
+    <img src="assets/real-flowers.webp" alt="">
+    <h2>See you there</h2>
+    <p>With love, Lily</p>
+    <img class="foot-seal" src="assets/lily-seal.webp" alt="">
+  </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

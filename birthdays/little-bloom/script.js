@@ -1,0 +1,21 @@
+const cover=document.getElementById('cover'),open=document.getElementById('open'),main=document.getElementById('invitation'),music=document.getElementById('music'),song=document.getElementById('song');
+song.volume=.34;
+function musicState(playing){music.setAttribute('aria-pressed',String(playing));music.setAttribute('aria-label',playing?'Pause music':'Play music')}
+async function play(){try{await song.play();musicState(true)}catch(e){musicState(false)}}
+song.addEventListener('pause',()=>musicState(false));
+song.addEventListener('playing',()=>musicState(true));
+music.addEventListener('click',()=>song.paused?play():song.pause());
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const observe=()=>{if(reduced||!('IntersectionObserver'in window))return;main.classList.add('js-reveals');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));};
+open.addEventListener('click',()=>{if(cover.classList.contains('opening'))return;cover.classList.add('opening');open.disabled=true;play();setTimeout(()=>{document.body.classList.remove('closed');main.inert=false;window.scrollTo({top:0,left:0,behavior:"instant"});observe();cover.classList.add('done');},reduced?0:1700);setTimeout(()=>{cover.hidden=true;cover.setAttribute('aria-hidden','true')},reduced?10:2520)});
+const eventTime=new Date('2027-03-20T16:00:00+02:00').getTime();
+const pad=v=>String(v).padStart(2,'0');
+function countdown(){let s=Math.max(0,Math.floor((eventTime-Date.now())/1000));const days=Math.floor(s/86400);s%=86400;const hours=Math.floor(s/3600);s%=3600;const minutes=Math.floor(s/60);const seconds=s%60;for(const [id,value] of Object.entries({days,hours,minutes,seconds})){const el=document.getElementById(id),next=pad(value);if(el.textContent!==next){el.textContent=next;if(!reduced){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')}}}}
+countdown();setInterval(countdown,1000);
+document.getElementById('saveDate').addEventListener('click',()=>{const ds=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Little Bloom//Invitation//EN','BEGIN:VEVENT','UID:lily-birthday-20270320@little-bloom','DTSTAMP:'+ds,'DTSTART:20270320T140000Z','DTEND:20270320T170000Z','SUMMARY:Lily’s fifth birthday','LOCATION:Cairo\\, Egypt','DESCRIPTION:Celebration invitation preview. Exact venue to be shared by the host.','END:VEVENT','END:VCALENDAR'].join('\r\n');const url=URL.createObjectURL(new Blob([text],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='lily-birthday.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)});
+const form=document.getElementById('rsvp'),response=document.getElementById('response'),copy=document.getElementById('copyResponse');let responseText='';
+form.addEventListener('change',()=>{const yes=form.elements.attendance.value==='Yes';document.getElementById('guestCount').hidden=!yes;form.elements.count.disabled=!yes});
+form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);const record={name:data.get('guest').trim(),attendance:data.get('attendance'),count:data.get('attendance')==='Yes'?data.get('count')||'1':'0',wish:data.get('wish').trim()};if(!record.name){form.elements.guest.focus();return}responseText='Lily’s birthday RSVP\nName: '+record.name+'\nAttending: '+record.attendance+'\nGuests: '+record.count+(record.wish?'\nWish: '+record.wish:'');let saved=true;try{localStorage.setItem('little-bloom-rsvp',JSON.stringify(record))}catch(e){saved=false}response.hidden=false;response.textContent='Thank you, '+record.name+'! '+(saved?'Your response is saved on this device.':'Your response is ready to copy.');copy.hidden=false;response.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'})});
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(responseText);copy.textContent='Copied!';setTimeout(()=>copy.textContent='Copy response',1800)}catch(e){response.textContent=responseText;response.style.whiteSpace='pre-line'}});
+
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&parent!==window)parent.postMessage({type:'wisal-close'},'*')});
