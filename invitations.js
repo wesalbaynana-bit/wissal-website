@@ -6,6 +6,9 @@ const COLLECTIONS = [
     { code: 'W-01', cover: 'ahd', price: 300, name: ['دعوة ليلى وآدم', 'Leila & Adam'], style: ['كلاسيك إيديتوريال', 'Classic editorial'],
       text: ['ظرف أزرق هادئ وورد عنّابي، وبطاقة عاجية تنفتح على حكاية كاملة.', 'A quiet blue envelope with burgundy blooms, opening onto a full love story.'],
       src: 'weddings/leila-adam/index.html', music: 'weddings/leila-adam/assets/music.mp3' },
+    { code: 'W-02', cover: 'noor', price: 300, name: ['دعوة نور وأسامة', 'Noor & Osama'], style: ['كلاسيك', 'Classic'],
+      text: ['ظرف كلاسيكي بتفاصيل الدانتيل، ودعوة متحركة مع الموسيقى.', 'A classic lace envelope with an animated invitation and music.'],
+      src: 'weddings/noor-osama/index.html' },
   ]},
   { id: 'birthdays', label: 'Birthday invitations', filter: ['أعياد الميلاد', 'Birthdays'], title: ['أعياد الميلاد', 'Birthdays'], text: ['بعض الأيام تستحق أن تُحفظ بطريقة مختلفة', 'Some days deserve to be kept differently'], items: [
     { code: 'B-01', cover: 'zan', price: 300, name: ['تهنئة العشرين', 'Happy 20th'], style: ['وردي كلاسيكي', 'Vintage blush'],
@@ -18,6 +21,7 @@ const COLLECTIONS = [
 
 ];
 const COVERS = {
+ noor: `<img class="cover-photo" src="weddings/noor-osama/still.webp" alt="">`,
  ahd: `<img class="cover-photo" src="weddings/leila-adam/assets/envelope.webp" alt="">`,
  zan: `<img class="cover-photo" src="birthdays/birthday-20/assets/envelope-closed.webp" alt="">`,
  bur: `<img class="cover-photo" src="birthdays/little-bloom/assets/envelope-open.webp" alt="">`,
